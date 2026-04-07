@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact | Obsidian Insight</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#4cd7f6",
+                        "on-background": "#dae2fd",
+                        "surface-container-highest": "#2d3449",
+                        "surface-container": "#171f33",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#3e2400",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "background": "#0b1326",
+                        "on-tertiary-fixed": "#2a1700",
+                        "primary-container": "#8083ff",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-container": "#03b5d3",
+                        "on-surface": "#dae2fd",
+                        "surface-tint": "#c0c1ff",
+                        "tertiary-container": "#ca8100",
+                        "tertiary": "#ffb95f",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-primary-container": "#0d0096",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-secondary-container": "#00424e",
+                        "outline-variant": "#464554",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-secondary-fixed": "#001f26",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003640",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#c7c4d7",
+                        "surface-dim": "#0b1326",
+                        "surface": "#0b1326",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "primary-fixed": "#e1e0ff",
+                        "surface-container-high": "#222a3d",
+                        "on-primary-fixed": "#07006c",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "on-primary": "#1000a9",
+                        "secondary-fixed": "#acedff",
+                        "inverse-on-surface": "#283044",
+                        "primary": "#c0c1ff",
+                        "on-tertiary": "#472a00",
+                        "surface-variant": "#2d3449",
+                        "surface-container-low": "#131b2e",
+                        "outline": "#908fa0",
+                        "inverse-primary": "#494bd6",
+                        "surface-bright": "#31394d",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            font-family: 'Inter', sans-serif;
+        }
+        .data-veil-gradient {
+            background: linear-gradient(135deg, rgba(76, 215, 246, 0.1) 0%, rgba(11, 19, 38, 0) 100%);
+        }
+        .signature-button-gradient {
+            background: linear-gradient(135deg, #c0c1ff 0%, #8083ff 100%);
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body class="bg-background text-on-background antialiased overflow-x-hidden">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#131b2e] dark:bg-[#131b2e] flex flex-col gap-2 p-6 z-50">
+<div class="mb-10 px-2">
+<span class="font-['Manrope'] text-lg font-bold tracking-widest text-[#c0c1ff]">Obsidian Insight</span>
+<p class="text-[10px] uppercase tracking-[0.3em] text-on-surface-variant mt-1 opacity-60">The Digital Curator</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#c7c4d7] hover:text-[#c0c1ff] hover:bg-[#171f33]/50 transition-colors duration-300 rounded-r-full scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-sm tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c7c4d7] hover:text-[#c0c1ff] hover:bg-[#171f33]/50 transition-colors duration-300 rounded-r-full scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-['Inter'] text-sm tracking-wide">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c7c4d7] hover:text-[#c0c1ff] hover:bg-[#171f33]/50 transition-colors duration-300 rounded-r-full scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">auto_awesome_motion</span>
+<span class="font-['Inter'] text-sm tracking-wide">Campaigns</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c0c1ff] font-bold bg-[#171f33] rounded-r-full scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">contact_mail</span>
+<span class="font-['Inter'] text-sm tracking-wide">Contacts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c7c4d7] hover:text-[#c0c1ff] hover:bg-[#171f33]/50 transition-colors duration-300 rounded-r-full scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-sm tracking-wide">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-surface-container-lowest rounded-xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-xs font-bold truncate">Admin Portal</p>
+<p class="text-[10px] text-on-surface-variant truncate">Premium Access</p>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Component -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-[#0b1326]/70 backdrop-blur-3xl flex justify-between items-center px-12 h-20">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-extrabold tracking-tighter text-[#c0c1ff] font-['Manrope']">Contact Inquiries</h1>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<span class="text-on-surface-variant text-sm font-['Inter']">Client Relations</span>
+</div>
+<div class="flex items-center gap-8">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm w-64 focus:ring-1 focus:ring-secondary/50 transition-all" placeholder="Search insights..." type="text"/>
+</div>
+<div class="flex items-center gap-6 text-[#c7c4d7]">
+<button class="hover:text-[#4cd7f6] transition-all opacity-80 hover:opacity-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:text-[#4cd7f6] transition-all opacity-80 hover:opacity-100">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="hover:text-[#4cd7f6] transition-all opacity-80 hover:opacity-100">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-20 p-12 min-h-[calc(100vh-5rem)] flex items-start justify-center">
+<div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Section 1: Agency Contact Details & Map -->
+<section class="lg:col-span-5 flex flex-col gap-8">
+<div class="space-y-4">
+<h2 class="text-4xl font-extrabold font-['Manrope'] text-on-surface tracking-tight">Connect with <span class="text-primary">the curators.</span></h2>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-md">Our digital marketing specialists are ready to transform your brand identity into a premium experience.</p>
+</div>
+<div class="space-y-6 mt-4">
+<div class="flex items-start gap-6 p-6 rounded-xl bg-surface-container-low transition-all hover:bg-surface-container">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface-variant mb-1 uppercase tracking-widest">Email Us</p>
+<p class="text-xl font-['Manrope'] font-bold">hello@obsidianinsight.com</p>
+</div>
+</div>
+<div class="flex items-start gap-6 p-6 rounded-xl bg-surface-container-low transition-all hover:bg-surface-container">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">call</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface-variant mb-1 uppercase tracking-widest">Call Directly</p>
+<p class="text-xl font-['Manrope'] font-bold">+1 (555) 012-3456</p>
+</div>
+</div>
+<div class="flex items-start gap-6 p-6 rounded-xl bg-surface-container-low transition-all hover:bg-surface-container">
+<div class="w-12 h-12 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface-variant mb-1 uppercase tracking-widest">Studio Office</p>
+<p class="text-xl font-['Manrope'] font-bold leading-tight">123 Obsidian Plaza,<br/>New York, NY 10001</p>
+</div>
+</div>
+</div>
+<!-- Abstract Map Graphic -->
+<div class="relative w-full h-64 mt-4 overflow-hidden rounded-xl bg-surface-container-lowest group">
+<div class="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1449156001935-d2863fb72690?q=80&amp;w=2070&amp;auto=format&amp;fit=crop')] bg-cover bg-center grayscale contrast-125" data-alt="abstract dark architectural lines and urban grid structures in monochromatic obsidian blue and black"></div>
+<div class="absolute inset-0 data-veil-gradient"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="relative">
+<div class="absolute -inset-4 bg-primary/20 rounded-full blur-xl"></div>
+<span class="material-symbols-outlined text-primary text-5xl relative z-10" style="font-variation-settings: 'FILL' 1;">location_pin</span>
+</div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div class="bg-surface-container/80 backdrop-blur-md px-4 py-2 rounded-lg">
+<p class="text-[10px] uppercase font-bold tracking-widest text-secondary">View Interactive Map</p>
+</div>
+<div class="flex gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Contact Form -->
+<section class="lg:col-span-7">
+<div class="bg-surface-container rounded-full p-10 lg:p-14 relative overflow-hidden">
+<!-- Subtle Background Accent -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-32 -mt-32 blur-[80px]"></div>
+<div class="relative z-10">
+<header class="mb-10">
+<h3 class="text-2xl font-bold font-['Manrope'] mb-2">Project Briefing</h3>
+<p class="text-on-surface-variant">Tell us about your digital goals. Our curators will respond within 12 business hours.</p>
+</header>
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant font-['Inter']">Your Identity</label>
+<input class="w-full bg-surface-container-highest border-none border-b-2 border-outline-variant/30 focus:border-secondary focus:ring-0 transition-all py-3 px-0 text-on-surface placeholder:text-outline/50" placeholder="Full Name" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant font-['Inter']">Communication Port</label>
+<input class="w-full bg-surface-container-highest border-none border-b-2 border-outline-variant/30 focus:border-secondary focus:ring-0 transition-all py-3 px-0 text-on-surface placeholder:text-outline/50" placeholder="Email Address" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant font-['Inter']">Service Interest</label>
+<div class="relative">
+<select class="w-full bg-surface-container-highest border-none border-b-2 border-outline-variant/30 focus:border-secondary focus:ring-0 transition-all py-3 px-0 text-on-surface appearance-none cursor-pointer">
+<option disabled="" selected="" value="">Select a creative direction...</option>
+<option value="seo">SEO Strategy</option>
+<option value="marketing">Performance Marketing</option>
+<option value="social">Social Media Curation</option>
+<option value="web">Website Design &amp; Architecture</option>
+</select>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant font-['Inter']">Strategic Vision</label>
+<textarea class="w-full bg-surface-container-highest border-none border-b-2 border-outline-variant/30 focus:border-secondary focus:ring-0 transition-all py-3 px-0 text-on-surface placeholder:text-outline/50 resize-none" placeholder="Describe your project requirements or challenges..." rows="4"></textarea>
+</div>
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<p class="text-xs font-medium">All sessions are under global non-disclosure.</p>
+</div>
+<button class="signature-button-gradient text-on-primary font-bold py-4 px-10 rounded-full flex items-center gap-3 transition-transform hover:scale-[1.02] active:scale-95 group" type="submit">
+<span>Initiate Inquiry</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Featured Success Bento Cards (Mini) -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-6 rounded-xl flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<p class="text-sm font-medium">98% Client Satisfaction</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary opacity-0 group-hover:opacity-100 transition-all">north_east</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">auto_graph</span>
+</div>
+<p class="text-sm font-medium">250+ Global Campaigns</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary opacity-0 group-hover:opacity-100 transition-all">north_east</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Visual Background Element -->
+<div class="fixed bottom-0 right-0 w-1/2 h-1/2 -z-10 opacity-20 pointer-events-none">
+<div class="absolute inset-0 bg-gradient-to-tl from-primary-container/20 to-transparent blur-[120px]"></div>
+</div>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.36/build/spline-viewer.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true,
+  });
+</script>
+</body>
+</html>

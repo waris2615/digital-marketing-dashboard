@@ -94,7 +94,8 @@
       min-height: max(884px, 100dvh);
     }
   </style>
-  </head>
+      <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
 <body class="bg-surface text-on-surface font-body selection:bg-primary-container/30">
 <!-- TopAppBar -->
 <header class="fixed top-0 w-full z-50 bg-[#0b1326] flex justify-between items-center px-6 h-16 w-full">
@@ -117,6 +118,10 @@
 <section class="grid grid-cols-2 gap-3">
 <!-- Revenue -->
 <div class="bg-surface-container p-4 rounded-xl border border-outline-variant/15">
+        <div data-aos="fade-down" style="width: 100%; height: 300px; border-radius: 1rem; overflow: hidden; margin-bottom: 2rem; position: relative;">
+            <spline-viewer url="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode"></spline-viewer>
+        </div>
+        
 <span class="text-on-surface-variant text-xs font-medium block mb-1 uppercase tracking-wider">Revenue</span>
 <div class="flex items-baseline gap-1">
 <span class="text-xl font-bold font-headline text-primary">$124.5k</span>
@@ -257,11 +262,11 @@
 </section>
 </main>
 <!-- Floating Action Button -->
-<button class="fixed right-6 bottom-24 w-14 h-14 signature-gradient rounded-full shadow-[0_12px_40px_rgba(6,14,32,0.4)] flex items-center justify-center text-on-primary-fixed z-50 active:scale-90 transition-transform">
+<button class="fixed right-6 bottom-24 w-14 h-14 signature-gradient rounded-full shadow-[0_12px_40px_rgba(6,14,32,0.4)] flex items-center justify-center text-on-primary-fixed z-50 active:scale-90 transition-transform" data-aos="fade-up" data-aos-offset="100">
 <span class="material-symbols-outlined text-3xl font-bold" data-icon="add">add</span>
 </button>
 <!-- BottomNavBar -->
-<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-[#171f33]/70 backdrop-blur-3xl border-t border-[#c7c4d7]/15 shadow-[0_-12px_40px_rgba(6,14,32,0.4)] rounded-t-xl z-50">
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-[#171f33]/70 backdrop-blur-3xl border-t border-[#c7c4d7]/15 shadow-[0_-12px_40px_rgba(6,14,32,0.4)] rounded-t-xl z-50" data-aos="fade-up" data-aos-offset="100">
 <a class="flex flex-col items-center justify-center text-[#c0c1ff] bg-[#2d3449] rounded-xl px-3 py-1.5 active:scale-90 transition-all duration-200" href="#">
 <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
 <span class="font-['Inter'] text-[10px] font-medium tracking-wide">Dashboard</span>
@@ -283,4 +288,14 @@
 <span class="font-['Inter'] text-[10px] font-medium tracking-wide">Settings</span>
 </a>
 </nav>
-</body></html>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.36/build/spline-viewer.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true,
+  });
+</script>
+</body>
+</html>

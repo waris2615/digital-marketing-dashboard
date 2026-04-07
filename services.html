@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services | Obsidian Insight</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e1e0ff",
+                        "outline": "#908fa0",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-secondary-fixed": "#001f26",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary": "#ffb95f",
+                        "surface-container-lowest": "#060e20",
+                        "inverse-surface": "#dae2fd",
+                        "inverse-on-surface": "#283044",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#c0c1ff",
+                        "surface-container-low": "#131b2e",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "background": "#0b1326",
+                        "on-secondary-container": "#00424e",
+                        "on-surface": "#dae2fd",
+                        "on-secondary": "#003640",
+                        "primary": "#c0c1ff",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "surface": "#0b1326",
+                        "on-tertiary": "#472a00",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-tertiary-container": "#3e2400",
+                        "secondary": "#4cd7f6",
+                        "on-background": "#dae2fd",
+                        "on-primary": "#1000a9",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "secondary-container": "#03b5d3",
+                        "on-primary-fixed": "#07006c",
+                        "surface-variant": "#2d3449",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-container": "#171f33",
+                        "surface-bright": "#31394d",
+                        "tertiary-fixed": "#ffddb8",
+                        "outline-variant": "#464554",
+                        "inverse-primary": "#494bd6",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "on-primary-container": "#0d0096",
+                        "on-error": "#690005",
+                        "surface-container-high": "#222a3d",
+                        "on-surface-variant": "#c7c4d7",
+                        "tertiary-container": "#ca8100",
+                        "surface-dim": "#0b1326",
+                        "primary-container": "#8083ff",
+                        "secondary-fixed": "#acedff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(45, 52, 73, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .data-veil {
+            background: linear-gradient(180deg, rgba(76, 215, 246, 0.1) 0%, rgba(11, 19, 38, 0) 100%);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #c0c1ff 0%, #8083ff 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30">
+<!-- SideNavBar Shell -->
+<aside class="h-full w-64 fixed left-0 top-0 bg-[#131b2e] flex flex-col p-6 z-50">
+<div class="mb-12 flex items-center gap-3">
+<div class="w-10 h-10 signature-gradient rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">dashboard_customize</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-widest text-[#c0c1ff] uppercase font-headline">Obsidian Insight</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-[0.2em] font-medium">Digital Curator</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-white/5 group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<!-- Active State: Services -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-indigo-300 font-bold border-r-2 border-indigo-400 bg-white/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-medium">Services</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-white/5 group" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-white/5 group" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="font-medium">Campaigns</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-white/5 group mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-8 pt-8 border-t border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest ring-2 ring-primary/20">
+<img alt="Agency Logo" class="w-full h-full object-cover" data-alt="professional male marketing agency director profile portrait with soft studio lighting and dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaQAswhaTf7p5vru6VByM21wcOqitpmJHhq3RLU185zhW1XFpsHXJrW4075B8DFR-U8lsquhSwC_jAVC7fcSSxrOj0VdHnj3FmV_JlUHZO4iiYPvyUk-KX6ZqjiKiN39bvdyzk8VgB8b2K8jBhLGmfxEhZgAWqiwb8LyTPvadlKRL0B44_36fLYnhiGqoGj5v2A5UwX7s_jskDdzNyxJicvf5z-mOtDxBgORrgpL3ky2w3EDkAXRO-KCUbLXIxuObP9lutDV41V8pM"/>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Alex Mercer</p>
+<p class="text-xs text-on-surface-variant">Lead Strategist</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-[#0b1326]/70 backdrop-blur-xl flex items-center justify-between px-8 border-b border-white/5 z-40">
+<div class="flex items-center gap-8">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="bg-surface-container-highest/50 border-none rounded-full pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-1 focus:ring-secondary/50 placeholder:text-slate-500" placeholder="Search curated insights..." type="text"/>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-400 hover:text-cyan-300 transition-colors text-sm font-medium" href="index.html">Overview</a>
+<a class="text-cyan-400 font-semibold text-sm" href="#">Reports</a>
+<a class="text-slate-400 hover:text-cyan-300 transition-colors text-sm font-medium" href="#">Archive</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<a href="contact.html"><button class="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-12 min-h-screen">
+<!-- Hero Header -->
+<header class="mb-16">
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-xs font-bold tracking-widest uppercase mb-4">
+                Service Catalog
+            </div>
+<h2 class="text-5xl font-extrabold font-headline tracking-tight text-on-surface mb-4">
+                Elevate Your <span class="text-transparent bg-clip-text signature-gradient">Digital Narrative</span>
+</h2>
+<p class="text-on-surface-variant text-lg max-w-2xl leading-relaxed">
+                We blend technical precision with editorial elegance to curate marketing experiences that resonate and convert.
+            </p>
+</header>
+<!-- Services Bento Grid -->
+<div class="grid grid-cols-12 gap-6 mb-20">
+<!-- Service: Website Design -->
+<div class="col-span-12 lg:col-span-7 group relative overflow-hidden rounded-full p-px transition-all duration-500 hover:scale-[1.01]">
+<div class="absolute inset-0 signature-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative h-full bg-surface-container rounded-full p-8 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-12">
+<div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-3xl">brush</span>
+</div>
+<span class="text-on-surface-variant font-mono text-xs tracking-widest">01 / DESIGN</span>
+</div>
+<div>
+<h3 class="text-3xl font-headline font-bold text-on-surface mb-3">Website Design</h3>
+<p class="text-on-surface-variant mb-6 max-w-md">High-fidelity interfaces that prioritize user flow and brand storytelling through cinematic aesthetics.</p>
+<button class="flex items-center gap-2 text-secondary font-semibold group/btn">
+                            Learn More 
+                            <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button></a>
+</div>
+</div>
+</div>
+<!-- Service: SEO Optimization -->
+<div class="col-span-12 lg:col-span-5 group relative overflow-hidden rounded-full p-px transition-all duration-500 hover:scale-[1.01]">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary to-secondary-container opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative h-full bg-surface-container rounded-full p-8 flex flex-col">
+<div class="flex justify-between items-start mb-12">
+<div class="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors duration-500">
+<span class="material-symbols-outlined text-3xl">search_insights</span>
+</div>
+<span class="text-on-surface-variant font-mono text-xs tracking-widest">02 / GROWTH</span>
+</div>
+<h3 class="text-3xl font-headline font-bold text-on-surface mb-3">SEO Optimization</h3>
+<p class="text-on-surface-variant mb-6">Mastering the algorithms through semantic authority and technical structural excellence.</p>
+<a href="contact.html"><button class="mt-auto flex items-center gap-2 text-secondary font-semibold group/btn">
+                        Learn More 
+                        <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button></a>
+</div>
+</div>
+<!-- Service: Performance Marketing -->
+<div class="col-span-12 lg:col-span-5 group relative overflow-hidden rounded-full p-px transition-all duration-500 hover:scale-[1.01]">
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary to-tertiary-container opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative h-full bg-surface-container rounded-full p-8 flex flex-col">
+<div class="flex justify-between items-start mb-12">
+<div class="w-14 h-14 rounded-xl bg-tertiary/10 flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors duration-500">
+<span class="material-symbols-outlined text-3xl">ads_click</span>
+</div>
+<span class="text-on-surface-variant font-mono text-xs tracking-widest">03 / ROI</span>
+</div>
+<h3 class="text-3xl font-headline font-bold text-on-surface mb-3">Performance Marketing</h3>
+<p class="text-on-surface-variant mb-6">Data-driven ad strategies designed to maximize conversion with clinical efficiency.</p>
+<a href="contact.html"><button class="mt-auto flex items-center gap-2 text-secondary font-semibold group/btn">
+                        Learn More 
+                        <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button></a>
+</div>
+</div>
+<!-- Service: Social Media Management -->
+<div class="col-span-12 lg:col-span-7 group relative overflow-hidden rounded-full p-px transition-all duration-500 hover:scale-[1.01]">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative h-full bg-surface-container rounded-full p-8 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-12">
+<div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-3xl">diversity_3</span>
+</div>
+<span class="text-on-surface-variant font-mono text-xs tracking-widest">04 / COMMUNITY</span>
+</div>
+<div>
+<h3 class="text-3xl font-headline font-bold text-on-surface mb-3">Social Media Management</h3>
+<p class="text-on-surface-variant mb-6 max-w-md">Building authentic brand communities through consistent storytelling and rapid engagement cycles.</p>
+<a href="contact.html"><button class="flex items-center gap-2 text-secondary font-semibold group/btn">
+                            Learn More 
+                            <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button></a>
+</div>
+</div>
+</div>
+</div>
+<!-- Agency Expertise Section -->
+<section class="mt-32">
+<div class="grid grid-cols-12 gap-12 items-center">
+<div class="col-span-12 lg:col-span-5">
+<h2 class="text-4xl font-headline font-extrabold text-on-surface mb-6 leading-tight">Our Philosophy: <br/><span class="text-tertiary">The Curator's Edge</span></h2>
+<p class="text-on-surface-variant text-lg leading-relaxed mb-8">
+                        We don't just "manage" channels; we curate them. Every pixel and every data point is viewed through the lens of longevity and luxury.
+                    </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-4 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-medium">Asymmetrical Data Modeling</span>
+</li>
+<li class="flex items-center gap-4 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-medium">Editorial Content Frameworks</span>
+</li>
+<li class="flex items-center gap-4 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-medium">Predictive Audience Curation</span>
+</li>
+</ul>
+</div>
+<div class="col-span-12 lg:col-span-7">
+<div class="relative rounded-full overflow-hidden aspect-video group">
+<img alt="Agency Workspace" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="ultra-modern minimalist office interior with floor to ceiling windows showing a night cityscape with blue and cyan lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMmo81U9GpwrRMy4txLsH5qzIByBRooIj836YfUywdPE_rFe9d0K4Ke46q9LGb2vz1BehHAlLh8hFg0j0Uua-Hxbwehhpk2pG-AQ2pDg-l_liwHlxHC06k9yFXYlEXkMPBSMfIsQyRLbzVpOnNnL_LE8OYFQIEXJsUNESW9lNLr7549tZ10dyO6Y4p84R-Z-Ukslz0Ld5m3YcBmZn2-zVGugTlQTVaVvP8kSEZWfU0g85Dghtevx7k7lQincLbX5aC3GC4njKg2Oqj"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-8 left-8 glass-card rounded-xl p-6 border border-white/5 max-w-sm">
+<p class="text-tertiary font-bold mb-2">98.4% ROI Growth</p>
+<p class="text-sm text-on-surface-variant">Average increase across our top 50 curated portfolio accounts in Q3 2023.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Signature Footer Stats -->
+<footer class="mt-32 pt-16 border-t border-white/5">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest mb-2 font-semibold">Active Strategies</p>
+<p class="text-4xl font-headline font-bold text-on-surface tracking-tighter">142+</p>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest mb-2 font-semibold">Global Partners</p>
+<p class="text-4xl font-headline font-bold text-on-surface tracking-tighter">89</p>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest mb-2 font-semibold">Data Points / Day</p>
+<p class="text-4xl font-headline font-bold text-on-surface tracking-tighter">4.2M</p>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest mb-2 font-semibold">Avg Engagement</p>
+<p class="text-4xl font-headline font-bold text-secondary tracking-tighter">18.4%</p>
+</div>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Hidden as per suppression rule for details-focused pages, but here for structural completeness if requested) -->
+<!-- Suppression: Navigation shell is present because this is a top-level destination. -->
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.36/build/spline-viewer.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true,
+  });
+</script>
+</body>
+</html>

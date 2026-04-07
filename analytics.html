@@ -87,6 +87,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 </head>
 <body class="bg-background text-on-surface selection:bg-secondary/30">
 <!-- SideNavBar -->
@@ -331,7 +332,7 @@
 <circle cx="200" cy="90" fill="#0b1326" r="4" stroke="#4cd7f6" stroke-width="2"></circle>
 <circle cx="400" cy="60" fill="#0b1326" r="4" stroke="#4cd7f6" stroke-width="2"></circle>
 </svg>
-<div class="absolute top-0 left-1/2 -translate-x-1/2 bg-surface-container-highest/90 backdrop-blur border border-outline-variant/30 px-3 py-2 rounded-lg text-center shadow-2xl">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 bg-surface-container-highest/90 backdrop-blur border border-outline-variant/30 px-3 py-2 rounded-lg text-center shadow-2xl" data-aos="fade-up" data-aos-offset="100">
 <p class="text-[10px] text-on-surface-variant">Peak Retention</p>
 <p class="text-sm font-bold text-secondary">82.4%</p>
 </div>
@@ -369,12 +370,22 @@
 </div>
 <div class="w-full md:w-auto flex space-x-4">
 <button class="bg-surface-container-highest px-8 py-4 rounded-xl font-bold hover:bg-surface-bright transition-all">Download CSV</button>
-<button class="primary-gradient px-8 py-4 rounded-xl font-bold text-on-primary shadow-xl shadow-primary/20">Sync Data</button>
+<button class="primary-gradient px-8 py-4 rounded-xl font-bold text-on-primary shadow-xl shadow-primary/20" data-aos="fade-up" data-aos-offset="100">Sync Data</button>
 </div>
 </div>
 </main>
 <!-- Floating Help FAB (Contextual for Analytics Help) -->
-<button class="fixed bottom-8 right-8 w-14 h-14 primary-gradient text-on-primary rounded-full shadow-2xl shadow-primary/40 flex items-center justify-center hover:scale-110 transition-transform active:scale-95 z-[70]">
+<button class="fixed bottom-8 right-8 w-14 h-14 primary-gradient text-on-primary rounded-full shadow-2xl shadow-primary/40 flex items-center justify-center hover:scale-110 transition-transform active:scale-95 z-[70]" data-aos="fade-up" data-aos-offset="100">
 <span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
 </button>
-</body></html>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.36/build/spline-viewer.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true,
+  });
+</script>
+</body>
+</html>
