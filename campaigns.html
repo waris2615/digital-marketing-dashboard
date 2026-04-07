@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campaign Details | Obsidian Insight</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(23, 31, 51, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        .data-veil-gradient {
+            background: linear-gradient(180deg, rgba(76, 215, 246, 0.15) 0%, rgba(11, 19, 38, 0) 100%);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #c0c1ff 0%, #8083ff 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#acedff",
+                        "on-secondary": "#003640",
+                        "secondary-container": "#03b5d3",
+                        "inverse-on-surface": "#283044",
+                        "surface-container-high": "#222a3d",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "tertiary": "#ffb95f",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "surface-tint": "#c0c1ff",
+                        "secondary": "#4cd7f6",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-bright": "#31394d",
+                        "on-primary-container": "#0d0096",
+                        "primary-container": "#8083ff",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "surface-dim": "#0b1326",
+                        "surface-container-highest": "#2d3449",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "surface-variant": "#2d3449",
+                        "on-tertiary": "#472a00",
+                        "on-surface": "#dae2fd",
+                        "on-secondary-fixed": "#001f26",
+                        "primary": "#c0c1ff",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "inverse-surface": "#dae2fd",
+                        "surface-container": "#171f33",
+                        "surface": "#0b1326",
+                        "inverse-primary": "#494bd6",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "tertiary-container": "#ca8100",
+                        "on-primary": "#1000a9",
+                        "on-secondary-container": "#00424e",
+                        "on-tertiary-fixed": "#2a1700",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#131b2e",
+                        "on-surface-variant": "#c7c4d7",
+                        "on-tertiary-container": "#3e2400",
+                        "on-background": "#dae2fd",
+                        "surface-container-lowest": "#060e20",
+                        "outline-variant": "#464554",
+                        "background": "#0b1326",
+                        "error-container": "#93000a",
+                        "outline": "#908fa0",
+                        "primary-fixed": "#e1e0ff",
+                        "on-primary-fixed": "#07006c",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30 selection:text-primary min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="bg-slate-900 dark:bg-[#131b2e] h-screen w-64 border-r-0 flex flex-col py-6 font-manrope tracking-tight sticky top-0 shrink-0">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl signature-gradient flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-widest text-indigo-400 dark:text-[#c0c1ff]">Obsidian Insight</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant opacity-60">The Digital Curator</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-slate-400 dark:text-[#c7c4d7] hover:text-indigo-300 hover:bg-[#171f33] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-[#c0c1ff] font-bold border-r-2 border-[#c0c1ff] bg-[#171f33]/50" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<span class="font-medium">Campaigns</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-slate-400 dark:text-[#c7c4d7] hover:text-indigo-300 hover:bg-[#171f33] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-slate-400 dark:text-[#c7c4d7] hover:text-indigo-300 hover:bg-[#171f33] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-medium">Audience</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-slate-400 dark:text-[#c7c4d7] hover:text-indigo-300 hover:bg-[#171f33] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full signature-gradient text-on-primary font-bold py-4 rounded-full flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 duration-150 transition-transform">
+<span class="material-symbols-outlined">add</span>
+                New Campaign
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-8 h-20 bg-transparent backdrop-blur-xl dark:bg-[#171f33]/70 shadow-2xl shadow-[#060e20]/40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-full py-2.5 pl-12 pr-4 text-sm focus:ring-1 focus:ring-[#4cd7f6] placeholder:text-on-surface-variant/50" placeholder="Search campaign assets..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-400 dark:text-[#c7c4d7]">
+<button class="hover:text-[#4cd7f6] transition-all"><span class="material-symbols-outlined">notifications</span></button>
+<button class="hover:text-[#4cd7f6] transition-all"><span class="material-symbols-outlined">help</span></button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-3 group cursor-pointer">
+<span class="text-sm font-semibold text-[#c0c1ff]">Marketing Director</span>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container p-0.5">
+<img alt="Marketing Director Avatar" class="w-full h-full rounded-full object-cover" data-alt="professional male marketing executive in smart attire with confident smile in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL8Jkfse0HApV8Lr_0CGlIHV08nGyuEkvdyur-1Z59K_CUf_x5sicDejgstcvuq72xtW70sVbU25A_pLDtWi8RPsOAsSEE1FHxOIE427OvNEhv_lNSyZ0IM7IDCNyE2cIMgIU3nAfsd3oyA19CWwWkdGSfuO3TUOcXidevGQu_QzwpulO-h7FKuOqxdsDWmGXBAnh6fbtj_xJP2LxS8MJQlRjqlsni-XDyzC5MAuGeH65nLInqrfzNJcYParvcua32Dkae08pILrYl"/>
+</div>
+</div>
+</div>
+</header>
+<main class="p-10 space-y-10">
+<!-- Hero Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 bg-secondary/10 text-secondary text-[10px] font-bold tracking-widest uppercase rounded-full border border-secondary/20">Active</span>
+<span class="text-on-surface-variant font-label text-sm">Campaign ID: SS24-001</span>
+</div>
+<h2 class="text-5xl font-extrabold font-headline tracking-tight text-on-surface">Summer Solstice 24</h2>
+<p class="text-on-surface-variant text-lg">Cross-channel reach optimization for luxury outdoor collections.</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-low p-6 rounded-full border-none min-w-[180px]">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">Total Budget</p>
+<p class="text-2xl font-bold font-headline">$50,000.00</p>
+</div>
+<div class="bg-surface-container p-6 rounded-full border-none min-w-[180px]">
+<p class="text-[10px] uppercase tracking-widest text-secondary font-bold mb-1">Total Spend</p>
+<p class="text-2xl font-bold font-headline text-secondary">$42,382.15</p>
+</div>
+</div>
+</section>
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Metric Card 1 -->
+<div class="bg-surface-container p-8 rounded-full border-none relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary">visibility</span>
+<span class="text-secondary text-xs font-bold">+12.4%</span>
+</div>
+<h3 class="text-on-surface-variant text-sm font-label mb-1">Impressions</h3>
+<p class="text-4xl font-extrabold font-headline tracking-tighter">1.2M</p>
+</div>
+<div class="absolute bottom-0 right-0 w-24 h-24 bg-primary/5 rounded-full -mr-8 -mb-8 blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-surface-container p-8 rounded-full border-none relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary">ads_click</span>
+<span class="text-secondary text-xs font-bold">+5.2%</span>
+</div>
+<h3 class="text-on-surface-variant text-sm font-label mb-1">Clicks</h3>
+<p class="text-4xl font-extrabold font-headline tracking-tighter">45.6k</p>
+</div>
+<div class="absolute bottom-0 right-0 w-24 h-24 bg-secondary/5 rounded-full -mr-8 -mb-8 blur-2xl group-hover:bg-secondary/10 transition-colors"></div>
+</div>
+<!-- Metric Card 3 -->
+<div class="bg-surface-container p-8 rounded-full border-none relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary">conversion_path</span>
+<span class="text-tertiary text-xs font-bold">+8.1%</span>
+</div>
+<h3 class="text-on-surface-variant text-sm font-label mb-1">Conversions</h3>
+<p class="text-4xl font-extrabold font-headline tracking-tighter">1,240</p>
+</div>
+<div class="absolute bottom-0 right-0 w-24 h-24 bg-tertiary/5 rounded-full -mr-8 -mb-8 blur-2xl group-hover:bg-tertiary/10 transition-colors"></div>
+</div>
+<!-- Metric Card 4 -->
+<div class="bg-surface-container p-8 rounded-full border-none relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary">payments</span>
+<span class="text-secondary text-xs font-bold">-2.4%</span>
+</div>
+<h3 class="text-on-surface-variant text-sm font-label mb-1">CPA</h3>
+<p class="text-4xl font-extrabold font-headline tracking-tighter">$34.11</p>
+</div>
+<div class="absolute bottom-0 right-0 w-24 h-24 bg-primary/5 rounded-full -mr-8 -mb-8 blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+</div>
+</section>
+<!-- Main Performance Chart -->
+<section class="bg-surface-container p-10 rounded-full border-none">
+<div class="flex justify-between items-center mb-12">
+<div>
+<h3 class="text-2xl font-bold font-headline mb-1">Performance Trends</h3>
+<p class="text-on-surface-variant text-sm">Last 30 days daily performance metrics</p>
+</div>
+<div class="flex gap-2">
+<button class="px-6 py-2 rounded-full bg-surface-container-highest text-xs font-bold text-primary">Impressions</button>
+<button class="px-6 py-2 rounded-full text-xs font-bold text-on-surface-variant hover:bg-surface-container-highest transition-colors">Conversions</button>
+</div>
+</div>
+<div class="h-[400px] w-full relative flex items-end gap-1">
+<!-- Simplified Visual Representation of a Custom Area Chart -->
+<div class="absolute inset-0 flex items-end">
+<div class="w-full h-[80%] data-veil-gradient rounded-t-3xl border-t-2 border-secondary/40 relative">
+<div class="absolute top-0 right-[25%] w-4 h-4 rounded-full bg-secondary shadow-[0_0_20px_rgba(76,215,246,0.6)] -translate-y-1/2"></div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="absolute -bottom-8 w-full flex justify-between text-[10px] text-on-surface-variant/50 font-bold tracking-widest uppercase">
+<span>01 May</span>
+<span>07 May</span>
+<span>14 May</span>
+<span>21 May</span>
+<span>28 May</span>
+<span>31 May</span>
+</div>
+<!-- Chart Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10">
+<div class="w-full h-px bg-outline"></div>
+<div class="w-full h-px bg-outline"></div>
+<div class="w-full h-px bg-outline"></div>
+<div class="w-full h-px bg-outline"></div>
+</div>
+</div>
+</section>
+<!-- Channel Breakdown & Image Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Channel Details -->
+<div class="lg:col-span-2 bg-surface-container-low p-10 rounded-full">
+<h3 class="text-2xl font-bold font-headline mb-8">Channel Breakdown</h3>
+<div class="space-y-10">
+<!-- Channel 1 -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">google</span>
+</div>
+<div>
+<p class="font-bold">Google Ads</p>
+<p class="text-xs text-on-surface-variant">Search &amp; Display</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold">$22,400</p>
+<p class="text-xs text-on-surface-variant">85% consumption</p>
+</div>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%] rounded-full"></div>
+</div>
+</div>
+<!-- Channel 2 -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">social_leaderboard</span>
+</div>
+<div>
+<p class="font-bold">Meta</p>
+<p class="text-xs text-on-surface-variant">Instagram &amp; FB Shop</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold">$15,200</p>
+<p class="text-xs text-on-surface-variant">92% consumption</p>
+</div>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%] rounded-full"></div>
+</div>
+</div>
+<!-- Channel 3 -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">mail</span>
+</div>
+<div>
+<p class="font-bold">Email</p>
+<p class="text-xs text-on-surface-variant">Customer Retention</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold">$4,782</p>
+<p class="text-xs text-on-surface-variant">45% consumption</p>
+</div>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[45%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Creative Preview Card -->
+<div class="bg-surface-container rounded-full overflow-hidden flex flex-col">
+<div class="h-64 w-full relative">
+<img alt="Summer Solstice 24 Creative" class="w-full h-full object-cover" data-alt="vibrant fashion editorial photo of woman in bright yellow linen dress against deep blue sky background at sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBIMxzQQjAPiAS3zdPEl7CSVqdI4SLAhMj_s0Jci6ni1NCG3pUFpWWuA1GpLY2ythOw-wl7AdSYlmjj3ctPwKqavjuEpjHx3OqYEWUcnt8yMjL0RMerNemhzn85b131p2LIi8k-q1knGxhtEAG_f8g7xX23PnOhQcQ0zgPpTZGJ7H-yONpWRqd_7Gz8PfmD04j88e1ZQWS0u_92sXlbfjrRjE50YkpjvJ_fIk3Cm2_4qx8-poDNGBVNEwvRKmQ2_PSOG2dGi44Sz4M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute bottom-6 left-8">
+<span class="px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-[10px] font-bold tracking-widest uppercase text-white">Top Creative</span>
+</div>
+</div>
+<div class="p-8 space-y-4 flex-1">
+<h4 class="text-xl font-bold font-headline">Hero Asset: Sunset Flare</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">This asset is driving 64% of Instagram conversions with a CTR of 4.2%.</p>
+<div class="pt-4 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-container overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" data-alt="smiling professional woman headshot with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIMQ-nErq4MYXNrnrXylMzBS30SHQpShw2fncx8PIUPHH0xfnEuoZ07eKXEzujjzi8AXRo7F4AZKzwREsz4Mq9ipqUsb-m2mU5yMZtwmyhpR1uTIG0VZ8SDpYyZh_WXdNMxOsBVfeq6zZm1TnGNE8SF2UQ4CN_omvp0n6s3FpGMaD2YhnPdf8jBTGtJHLTIfCnrJCTYZ-_-SN2Xhc0GSpY9YjfFqKkkpyOrSY_Bng0yIULQFd7--yPER_yf9k0P3Ky21PvYA4INUII"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" data-alt="confident young man in office attire headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8_RPjXW9D08PkLxz25A9qBbxfmNkg9F8z04EiOKwQIbVlETLXYRm4ZEpcfBH0Sd3WJrds8nFqnC4BuKlo4B8YRGssfac3fbV762IBLw19beUFBPHa-jMLDH8HK8dh2Tj5OodIfNqtAoW2KY_CXMqxoT-AqpDNLd05RGjU3ySNEKXPJYFXVJsMdbYznbs4-9LrOx3WOO2AVoK9EDZohUMcFLXKBWZpFV3D7t31T2BzwGpR4EYxetqU6thBtbjiB3TFyhJ2c4uc0Lzm"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">
+                                    +3
+                                </div>
+</div>
+<button class="text-secondary text-sm font-bold flex items-center gap-1 hover:underline">
+                                Manage Assets
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>
