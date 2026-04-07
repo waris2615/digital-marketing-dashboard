@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Obsidian Insight | Analytics Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#171f33",
+                        "secondary": "#4cd7f6",
+                        "on-primary-container": "#0d0096",
+                        "background": "#0b1326",
+                        "tertiary": "#ffb95f",
+                        "surface-container-low": "#131b2e",
+                        "inverse-primary": "#494bd6",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface-container-high": "#222a3d",
+                        "outline-variant": "#464554",
+                        "on-surface-variant": "#c7c4d7",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface": "#0b1326",
+                        "on-secondary": "#003640",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "primary": "#c0c1ff",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "on-primary": "#1000a9",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-tertiary": "#472a00",
+                        "surface-tint": "#c0c1ff",
+                        "surface-dim": "#0b1326",
+                        "secondary-container": "#03b5d3",
+                        "inverse-surface": "#dae2fd",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-tertiary-fixed": "#2a1700",
+                        "outline": "#908fa0",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "on-tertiary-container": "#3e2400",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#ca8100",
+                        "primary-fixed": "#e1e0ff",
+                        "surface-container-highest": "#2d3449",
+                        "on-surface": "#dae2fd",
+                        "primary-container": "#8083ff",
+                        "inverse-on-surface": "#283044",
+                        "on-background": "#dae2fd",
+                        "secondary-fixed": "#acedff",
+                        "surface-bright": "#31394d",
+                        "on-error": "#690005",
+                        "surface-variant": "#2d3449",
+                        "on-secondary-container": "#00424e",
+                        "surface-container-lowest": "#060e20",
+                        "on-secondary-fixed": "#001f26",
+                        "on-primary-fixed": "#07006c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .data-veil-gradient {
+            background: linear-gradient(180deg, rgba(76, 215, 246, 0.15) 0%, rgba(11, 19, 38, 0) 100%);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #c0c1ff 0%, #8083ff 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #131b2e;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2d3449;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#131b2e] dark:bg-slate-900 flex flex-col py-8 px-4 z-50">
+<div class="mb-12 px-2">
+<span class="text-xl font-bold tracking-widest text-[#c0c1ff] uppercase font-headline">Obsidian Insight</span>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#c0c1ff] font-bold border-r-2 border-[#c0c1ff] transition-all bg-[#171f33]/50" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-manrope tracking-tight">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c7c4d7] opacity-70 hover:bg-[#171f33] hover:text-[#c0c1ff] transition-all" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="font-manrope tracking-tight">Campaigns</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c7c4d7] opacity-70 hover:bg-[#171f33] hover:text-[#c0c1ff] transition-all" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-manrope tracking-tight">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c7c4d7] opacity-70 hover:bg-[#171f33] hover:text-[#c0c1ff] transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-manrope tracking-tight">Revenue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c7c4d7] opacity-70 hover:bg-[#171f33] hover:text-[#c0c1ff] transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-manrope tracking-tight">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-2">
+<button class="w-full signature-gradient text-on-primary font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined">add_circle</span>
+                New Campaign
+            </button>
+<div class="mt-8 flex items-center gap-3 p-2 bg-surface-container-low rounded-xl">
+<img alt="Curator Profile" class="w-10 h-10 rounded-full object-cover" data-alt="professional portrait of a high-end digital marketing consultant with a modern aesthetic and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_xkeEKhPaDyVacJLzw9Y8-thgJcxJ6ObgWipCftYHfcsN2P13XVhGX1avUNh-f6w4Az5JNoAMlzjGf-IlkTL-5RJgh7LyAmweifvKaoX8twUsqbx1KZVY-E2OgsV3DgOYhFRvt9AGkPaSn0J9_Q6UvyU8NLTri6InFoE7X1Tyge66rdZyy9Vp9UAklxFU0sOAzyXsBxkRTAyAGdVE_eC1yIMj_NgS6sN6ocUHvyU47Qhe-USsVHIdAPpoaj7Cbl8bAophwXioVL1f"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Curator Profile</p>
+<p class="text-xs text-on-surface-variant">Premium Curator</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-[#0b1326]/70 backdrop-blur-3xl flex justify-between items-center px-12 h-20">
+<div class="flex items-center gap-4 bg-surface-container-highest px-4 py-2 rounded-full w-96">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-on-surface placeholder-on-surface-variant w-full text-sm" placeholder="Search analytics..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-white transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-white transition-colors">history</span>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-3 cursor-pointer active:opacity-80">
+<span class="text-right hidden lg:block">
+<p class="text-xs font-headline font-bold text-primary uppercase tracking-tighter">Verified Account</p>
+<p class="text-sm font-bold">Obsidian Insight</p>
+</span>
+<img alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-primary/20" data-alt="abstract minimalist brand logo for an elite marketing analytics firm using geometric shapes in indigo and cyan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7sGjkdLgYwtCZo7uXzglhHRuRkF8QJglC_hd_s53zfjDUdkpUOgkppl22yw9yzChB4mxw64YCb04H6hTsEQWytUOoLAL59jGF6jEyUCOHY4VNI2KkVaJrRq2eRpmi56K6Jg-wlOiL54diSyf5b2bzCtAJ2Knier7MhLEOIH_dQGiFF-Hqy3SHgtNn4hJ25ian27ZXcNdCMswj9YLn7bKTepuIijJeSeq4J1XYOrefWET4kH4q1NmBDMfrC09fxYiknTSzoX2_alz3"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-28 pb-12 px-12">
+<div class="max-w-7xl mx-auto space-y-10">
+<!-- Row 1: Summary Metric Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Total Revenue -->
+<div class="bg-surface-container p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">payments</span>
+</div>
+<p class="text-label-md text-on-surface-variant mb-1 uppercase tracking-wider text-[10px] font-bold">Total Revenue</p>
+<h2 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight">$248k</h2>
+<div class="mt-4 flex items-center justify-between">
+<span class="flex items-center text-secondary text-xs font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +12.5%
+                        </span>
+<div class="h-8 w-24 flex items-end gap-1">
+<div class="w-full bg-primary/20 h-2 rounded-t-sm"></div>
+<div class="w-full bg-primary/40 h-4 rounded-t-sm"></div>
+<div class="w-full bg-primary/60 h-3 rounded-t-sm"></div>
+<div class="w-full bg-primary/80 h-6 rounded-t-sm"></div>
+<div class="w-full bg-primary h-8 rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- Active Campaigns -->
+<div class="bg-surface-container p-6 rounded-xl relative overflow-hidden group">
+<p class="text-label-md text-on-surface-variant mb-1 uppercase tracking-wider text-[10px] font-bold">Active Campaigns</p>
+<h2 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight">12</h2>
+<div class="mt-4 flex items-center justify-between">
+<span class="flex items-center text-tertiary text-xs font-bold">
+<span class="material-symbols-outlined text-sm">bolt</span>
+                            High Performance
+                        </span>
+<div class="h-8 w-24 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full border-4 border-surface-container-high border-t-tertiary"></div>
+</div>
+</div>
+</div>
+<!-- ROI -->
+<div class="bg-surface-container p-6 rounded-xl relative overflow-hidden group">
+<p class="text-label-md text-on-surface-variant mb-1 uppercase tracking-wider text-[10px] font-bold">Average ROI</p>
+<h2 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight">4.2x</h2>
+<div class="mt-4 flex items-center justify-between">
+<span class="flex items-center text-secondary text-xs font-bold">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+                            0.8x from last mo.
+                        </span>
+<div class="h-8 w-24 flex items-end gap-[2px]">
+<div class="flex-1 bg-secondary/30 h-1/2 rounded-full"></div>
+<div class="flex-1 bg-secondary/30 h-1/3 rounded-full"></div>
+<div class="flex-1 bg-secondary h-full rounded-full"></div>
+<div class="flex-1 bg-secondary/30 h-2/3 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- User Growth -->
+<div class="bg-surface-container p-6 rounded-xl relative overflow-hidden group">
+<p class="text-label-md text-on-surface-variant mb-1 uppercase tracking-wider text-[10px] font-bold">User Growth</p>
+<h2 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight">+18%</h2>
+<div class="mt-4 flex items-center justify-between">
+<span class="flex items-center text-secondary text-xs font-bold">
+<span class="material-symbols-outlined text-sm">groups</span>
+                            Active Momentum
+                        </span>
+<div class="h-8 w-24 flex -space-x-2 overflow-hidden">
+<img alt="User 1" class="inline-block h-6 w-6 rounded-full ring-2 ring-surface-container" data-alt="profile avatar of a diverse professional user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7r3itRJ9PC-_HhXOybAA3My3KPTEdA2gLMzi6JSEU6qXGWEuEr-vagAu2oMCcI8BEuqpDHFK_FxMi-mpsvzRFuISXGu94svw6SaUG28stCfwVDROl0b3HjdqCI4Imx1Gzqa9KP6lqu_ZkTKBc_X9czR9Q0igysTLqGD0iOj2aZbgPW85J9V0bQJKM2fclk9FRFf5EUTJj4ELqMpm6wBaHRw93K5FcaSIE3w5f3A_BrD_h-JRQlYQR1nxX62vmX9l2vz3vXxn6QM3m"/>
+<img alt="User 2" class="inline-block h-6 w-6 rounded-full ring-2 ring-surface-container" data-alt="profile avatar of a diverse professional user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGEVdhqAc22MhGg04brF9FT_pM72ulng2LI5gtHt7ka2mtiitxchMD1Ee6FnbdxKuaKpxoI7ichEW8UwQlAhYv7Bq_0qfw2Oe0vWmxZVJZqCs_jBnOJh7PN5JDcN2jlPv7Sbj64Og1vOXxDrfSd7wt4Yc5_xIpQesOR8Dnex902HWiD4BCMQ_7DTDWL7Bsnqc00jYyRTLVLmOa48rC7I4hW8DWZiy0Xm_ruNfc_tslAYe83saGKGrfKq1wL4_IjRwODBG_8mlEXfHb"/>
+<img alt="User 3" class="inline-block h-6 w-6 rounded-full ring-2 ring-surface-container" data-alt="profile avatar of a diverse professional user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5Do7FaLMKdUD7vVgJ80EqstQMtsF9Y17eAzCOPKbDbGzGQD-FG3ftMa8vvuMvcV8DxGKRLzLxzQZFqiCAs77o394sjjDQ_kb0kgdhW_cu_5thUl0YJ0oG6JPO4tcC-WsB1j3SRyKiEtRGbtRW4v9yWvoZb8USvsvSzlkxPGlk-69VF-R8NXRAzpXLlw_sIIS7jDyWmiX1xvpQgQJ8IkF67uGG9IsaRxpTrCIxL7NdKDRNHvuJuglIwaJmosKzhckEKWHHARa1pbml"/>
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-surface-container-high text-[8px] font-bold ring-2 ring-surface-container">+42</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2: Large Monthly Revenue Chart -->
+<div class="bg-surface-container p-8 rounded-xl">
+<div class="flex justify-between items-start mb-12">
+<div>
+<h3 class="text-xl font-headline font-bold text-on-surface">Monthly Revenue</h3>
+<p class="text-sm text-on-surface-variant">Performance analysis across all active channels</p>
+</div>
+<div class="flex gap-2 bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-1 text-xs font-bold bg-surface-container-highest rounded-md text-primary">1M</button>
+<button class="px-4 py-1 text-xs font-medium text-on-surface-variant hover:text-on-surface">3M</button>
+<button class="px-4 py-1 text-xs font-medium text-on-surface-variant hover:text-on-surface">6M</button>
+<button class="px-4 py-1 text-xs font-medium text-on-surface-variant hover:text-on-surface">1Y</button>
+</div>
+</div>
+<!-- Custom Chart Visualization (Data Veil) -->
+<div class="relative h-80 w-full">
+<!-- Y-Axis -->
+<div class="absolute left-0 h-full flex flex-col justify-between text-[10px] text-on-surface-variant font-bold pb-6">
+<span>$300k</span>
+<span>$200k</span>
+<span>$100k</span>
+<span>$0</span>
+</div>
+<!-- Chart Body -->
+<div class="ml-12 h-full border-l border-outline-variant/10 relative">
+<!-- Horizontal Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-5">
+<div class="border-t border-on-surface"></div>
+<div class="border-t border-on-surface"></div>
+<div class="border-t border-on-surface"></div>
+<div class="border-t border-on-surface"></div>
+</div>
+<!-- Area/Line Chart Mockup -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Fill Area -->
+<path class="opacity-30" d="M0 80 Q 15 75, 25 50 T 50 40 T 75 20 T 100 10 V 100 H 0 Z" fill="url(#chartGradient)"></path>
+<!-- Main Line -->
+<path d="M0 80 Q 15 75, 25 50 T 50 40 T 75 20 T 100 10" fill="none" stroke="#4cd7f6" stroke-width="2"></path>
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4cd7f6"></stop>
+<stop offset="100%" stop-color="#171f33" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Tooltip Marker -->
+<div class="absolute left-1/2 top-1/4 -translate-x-1/2 flex flex-col items-center">
+<div class="bg-surface-container-highest px-3 py-2 rounded-lg shadow-2xl border border-outline-variant/10 mb-2">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">July Revenue</p>
+<p class="text-sm font-bold text-secondary">$218,430</p>
+</div>
+<div class="w-3 h-3 bg-secondary rounded-full ring-4 ring-secondary/20"></div>
+</div>
+</div>
+</div>
+<!-- X-Axis -->
+<div class="ml-12 mt-4 flex justify-between text-[10px] text-on-surface-variant font-bold uppercase tracking-tighter">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span class="text-primary">Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+</div>
+</div>
+<!-- Row 3: Data Table -->
+<div class="bg-surface-container rounded-xl overflow-hidden">
+<div class="px-8 py-6 flex justify-between items-center bg-surface-container-high/50">
+<h3 class="text-lg font-headline font-bold text-on-surface">Top Performing Campaigns</h3>
+<button class="text-xs font-bold text-primary flex items-center gap-1 hover:underline">
+                        View Full Report <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[11px] font-bold text-on-surface-variant uppercase tracking-[0.15em] border-b border-outline-variant/10">
+<th class="px-8 py-4">Campaign Name</th>
+<th class="px-8 py-4">Channel</th>
+<th class="px-8 py-4">Spend</th>
+<th class="px-8 py-4">Conversions</th>
+<th class="px-8 py-4">ROI</th>
+<th class="px-8 py-4 text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="group hover:bg-surface-container-high/30 transition-colors">
+<td class="px-8 py-5">
+<p class="text-sm font-bold text-on-surface">Summer Solstice 24</p>
+<p class="text-xs text-on-surface-variant">Global Awareness</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">ads_click</span>
+<span class="text-sm font-medium">Google Ads</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-medium">$42,300</td>
+<td class="px-8 py-5 text-sm font-medium">1,240</td>
+<td class="px-8 py-5 text-sm font-bold text-secondary">5.2x</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-block px-2 py-1 bg-secondary/10 text-secondary text-[10px] font-bold rounded uppercase tracking-wider">Active</span>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container-high/30 transition-colors">
+<td class="px-8 py-5">
+<p class="text-sm font-bold text-on-surface">Obsidian Membership</p>
+<p class="text-xs text-on-surface-variant">Retargeting</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-lg">alternate_email</span>
+<span class="text-sm font-medium">Email</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-medium">$12,800</td>
+<td class="px-8 py-5 text-sm font-medium">890</td>
+<td class="px-8 py-5 text-sm font-bold text-secondary">6.8x</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-block px-2 py-1 bg-secondary/10 text-secondary text-[10px] font-bold rounded uppercase tracking-wider">Active</span>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container-high/30 transition-colors">
+<td class="px-8 py-5">
+<p class="text-sm font-bold text-on-surface">Alpha Launch Event</p>
+<p class="text-xs text-on-surface-variant">Influencer Tier 1</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-lg">share</span>
+<span class="text-sm font-medium">Meta</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-medium">$28,500</td>
+<td class="px-8 py-5 text-sm font-medium">412</td>
+<td class="px-8 py-5 text-sm font-bold text-tertiary">2.4x</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-block px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded uppercase tracking-wider">Paused</span>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container-high/30 transition-colors">
+<td class="px-8 py-5">
+<p class="text-sm font-bold text-on-surface">New Quarter Promo</p>
+<p class="text-xs text-on-surface-variant">Product Features</p>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">ads_click</span>
+<span class="text-sm font-medium">Google Ads</span>
+</div>
+</td>
+<td class="px-8 py-5 text-sm font-medium">$15,400</td>
+<td class="px-8 py-5 text-sm font-medium">654</td>
+<td class="px-8 py-5 text-sm font-bold text-secondary">3.9x</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-block px-2 py-1 bg-secondary/10 text-secondary text-[10px] font-bold rounded uppercase tracking-wider">Active</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>
